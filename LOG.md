@@ -35,10 +35,10 @@ Phần này Nam đã ghi trong lúc hỏi đáp với agent (bản minh họa do
 
 ## 3. Duyệt spec
 
-- Tên tệp spec: ...
-- `node check.mjs spec <tệp spec>` lần đầu (bản agent viết): ...
-- Điều đã sửa khi duyệt (nhờ agent sửa hay tự sửa tay, sửa gì): ...
-- `node check.mjs spec <tệp spec>` sau khi sửa: ...
+- Tên tệp spec: `docs/specs/task-search-filter.md`
+- `node check.mjs spec <tệp spec>` lần đầu (bản agent viết): Kết quả: 6/7 mục đạt (chưa đạt tiêu chí 7 vì ghi mơ hồ "ra đúng các việc của Hà"; mới có 6/7 loại trường hợp biên, thiếu khoảng trắng thừa).
+- Điều đã sửa khi duyệt (nhờ agent sửa hay tự sửa tay, sửa gì): Đối chiếu `requester-notes.md`, `LOG.md` mục 2 và `data/tasks.json`, tự sửa các chỗ sai: (1) tiêu chí 7 thay câu mơ hồ bằng kết quả cụ thể `việc #1, #5`; (2) thêm tiêu chí 19 cho khoảng trắng thừa ở đầu, cuối và giữa (`q=  đăng   nhập  ` → `#1, #5`) và bổ sung vào mục "Cách tìm và lọc đã chốt" theo lời Hà; (3) sửa tiêu chí 10 và quy tắc lọc hạn từ giữ việc chưa đặt hạn sang bỏ việc chưa đặt hạn theo lời chị Linh, đổi kết quả thành `#2, #3, #5` (bỏ `#4`); (4) sửa tiêu chí 11 (`due_to=2026-12-31`) thành `#1, #2, #3, #5, #6` (bỏ `#4`); (5) sửa tiêu chí 17 và quy tắc tham số lạ từ bỏ qua (200) sang trả lỗi 400 `INVALID_QUERY` theo lời Hà; (6) tách đúng nguồn mục "Cách tìm và lọc đã chốt": hoa thường/dấu/khoảng trắng thừa là lời Hà (chỉ tìm trong tên việc là lời Hà và chị Linh), còn "đ thành d" là đề xuất của agent Nam đồng ý, đồng thời ghi rõ 5 tham số hỗ trợ và khoảng hạn tính cả hai đầu; (7) thêm tiêu chí 20 (không tìm theo tên người phụ trách `q=Linh` → `[]`) và tiêu chí 21 (một đầu `due_from=2026-12-14` → `#3, #6`), đổi trạng thái đầu tệp thành `đã duyệt`.
+- `node check.mjs spec <tệp spec>` sau khi sửa: Kết quả: 7/7 mục đạt (21 tiêu chí, đủ 7/7 loại trường hợp biên).
 
 ## 4. Lập plan
 
